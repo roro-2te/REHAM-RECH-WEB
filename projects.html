@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>المشاريع | REHAM TECH</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>
+const searchBox = document.getElementById('search');
+const projects = document.querySelectorAll('.projects-container .card');
+
+searchBox.addEventListener('input', function() {
+  const query = this.value.toLowerCase();
+
+  projects.forEach(project => {
+    const title = project.querySelector('h3').textContent.toLowerCase();
+    const shortDesc = project.querySelector('.short').textContent.toLowerCase();
+    const extraDesc = project.querySelector('.extra').textContent.toLowerCase();
+
+    if(title.includes(query) || shortDesc.includes(query) || extraDesc.includes(query)){
+      project.style.display = "block";
+    } else {
+      project.style.display = "none";
+    }
+  });
+});
+</script>
+
+</head>
+
+
+
+<body>
+
+<header class="navbar">
+  <h1 class="logo">REHAM<span>TECH</span></h1>
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن القناة</a>
+    <a href="projects.html" class="active">المشاريع</a>
+    <a href="updates.html">التحديثات</a>
+  </nav>
+</header>
+
+
+
+<section class="page">
+  <h2>المشاريع</h2>
+  <!-- مربع البحث -->
+  <input type="text" id="search" placeholder="ابحث عن مشروع..." class="search-box">
+  <div class="card">
+    <h3>تشغيل أنظمة ويندوز القديمة</h3>
+    <p>تجارب تشغيل إصدارات ويندوز منتهية الدعم على أجهزة حديثة.</p>
+    <span class="status">مستمر</span>
+  </div>
+
+
+    <div class="card">
+    <h3> برامج فريدة من نوعها </h3>
+    <p>مثال برنامج Safe BlueScreen Lab الفريد من نوعه </p>
+    <span class="status done">مكتمل</span>
+  </div>
+
+</section>
+
+</body>
+</html>

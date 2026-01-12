@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>REHAM TECH</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<script>
+  const faders = document.querySelectorAll('.page, .card, .update-card');
+
+  const appearOptions = {
+    threshold: 0.1,
+    rootMargin: "0px 0px -50px 0px"
+  };
+
+  const appearOnScroll = new IntersectionObserver(function(entries, observer){
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      entry.classList.add('appear');
+      observer.unobserve(entry);
+    });
+  }, appearOptions);
+
+  faders.forEach(fader => {
+    appearOnScroll.observe(fader);
+  });
+</script>
+
+<body>
+
+  <header class="navbar">
+    <h1 class="logo">REHAM<span>TECH</span></h1>
+    <nav>
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن القناة</a>
+      <a href="projects.html">المشاريع</a>
+      <a href="updates.html">التحديثات</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>تقنية بدون رهام بلا طعم </h2>
+    <p>تجارب أنظمة تشغيل غريبة، مشاريع تقنية، وأرشيف ويندوز المظلم</p>
+
+    <div class="buttons">
+      <a class="btn primary" href="http://www.youtube.com/@REHAM_TECH" target="_blank">يوتيوب</a>
+      <a class="btn" href="https://discord.gg/xstWPfVXEh" target="_blank">ديسكورد</a>
+    </div>
+  </section>
+
+</body>
+</html>
